@@ -10,6 +10,9 @@ import argparse
 from pathlib import Path
 import logging
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
 from ech0_dataset_generator import Ech0DatasetOrchestrator
 from ech0_grounded_dataset_generator import generate_grounded_dataset
 
@@ -19,9 +22,6 @@ try:
 except ImportError:
     logger.warning("External drive manager not available")
     EXTERNAL_DRIVE_AVAILABLE = False
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 
 def main():
