@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  # ─── Dataset Generation ───
+  dataset-generator:
+    build:
+      context: .
+      target: runtime
+    command: ["generate_1m_dataset.py", "--config", "ech0_finetune_config.yaml"]
+    env_file: .env
+    volumes:
+      - training-data:/app/ech0_training_data
+      - ./ech0_finetune_config.yaml:/app/ech0_finetune_config.yaml:ro
+    profiles:
+      - generate
+
+  # ─── Training ───
+  trainer:
+    build:
+      context: .
+      target: runtime
+    command: ["ech0_train_orchestrator.py"]
+    env_file: .env
+    volumes:
+      - training-data:/app/ech0_training_data
+      - checkpoints:/app/ech0_checkpoints
+      - models:/app/ech0_finetuned_models
+      - logs:/app/ech0_training_logs
+      - ./ech0_finetune_config.yaml:/app/ech0_finetune_config.yaml:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    profiles:
+      - train
+
+  # ─── Evaluation ───
+  evaluator:
+    build:
+      context: .
+      target: runtime
+    command: ["ech0_evaluation_framework.py"]
+    env_file: .env
+    volumes:
+      - models:/app/ech0_finetuned_models:ro
+      - logs:/app/ech0_training_logs
+    profiles:
+      - evaluate
+
+  # ─── Ollama (local LLM for dataset gen) ───
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    profiles:
+      - ollama
+
+volumes:
+  training-data:
+  checkpoints:
+  models:
+  logs:
+  ollama-models:

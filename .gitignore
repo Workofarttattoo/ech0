@@ -1,2 +1,61 @@
-ech0_training_data/
+# ─── Python ───
 __pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ─── Virtual environments ───
+.venv/
+venv/
+env/
+
+# ─── IDE / editor ───
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ─── Training artifacts ───
+ech0_training_data/
+ech0_checkpoints/
+ech0_finetuned_models/
+ech0_training_logs/
+ech0_cache/
+*.ckpt
+*.safetensors
+*.bin
+
+# ─── Generated data files ───
+ech0_blog_posts.json
+ech0_creative_works.json
+ech0_journal_entries.json
+ech0_identity_profile.json
+ech0_memory_palace.json
+blog_posts/
+
+# ─── Logs ───
+*.log
+logs/
+
+# ─── Environment / secrets ───
+.env
+.env.local
+.env.production
+*.pem
+*.key
+
+# ─── Docker ───
+docker-compose.override.yml
+
+# ─── Misc ───
+*.bak
+*.tmp
+.cache/
+wandb/
+mlruns/
